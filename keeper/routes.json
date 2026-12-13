@@ -1,0 +1,51 @@
+{
+  "note": "Genesis routes of CensumRecorder; must equal src/config/chainfacts.ts ROUTES (checked by src/lib/keeper.test.ts).",
+  "usdg": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+  "feeds": {
+    "ethUsd": "0x78f3556b67e17df817d51ef5a990cdaf09e8d3a9",
+    "cbbtcUsd": "0x0009cd492adf8167f9eebf1293556a673530a21a",
+    "usdgUsd": "0x61b7e5650328764b076a108eff5fa7282a1b9ad2"
+  },
+  "routes": [
+    {
+      "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+      "kind": "v3",
+      "label": "WETH / USDG 0.01%",
+      "feed": "ethUsd",
+      "twapSecs": 900,
+      "maxFeedAge": 90000
+    },
+    {
+      "pool": "0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a",
+      "kind": "v3",
+      "label": "WETH / USDG 0.05%",
+      "feed": "ethUsd",
+      "twapSecs": 900,
+      "maxFeedAge": 90000
+    },
+    {
+      "pool": "0xa9188730fe85be88ad499d7d52b099e800fb0334",
+      "kind": "v3",
+      "label": "WETH / USDG 0.30%",
+      "feed": "ethUsd",
+      "twapSecs": 900,
+      "maxFeedAge": 90000
+    },
+    {
+      "pool": "0x8803c117ccae7b5146297876c2a25df135141c4d",
+      "kind": "v2",
+      "label": "WETH / USDG v2",
+      "feed": "ethUsd",
+      "twapSecs": 900,
+      "maxFeedAge": 90000
+    },
+    {
+      "pool": "0x9664d869540e9d0a76f12c6623946c6d5d201e09",
+      "kind": "v3",
+      "label": "USDG / cbBTC 0.05%",
+      "feed": "cbbtcUsd",
+      "twapSecs": 900,
+      "maxFeedAge": 90000
+    }
+  ]
+}
