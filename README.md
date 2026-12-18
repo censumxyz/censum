@@ -98,7 +98,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$CENSUM is the CENSUM token on Robinhood Chain. Contract address: announced on https://censum.xyz at launch. It has no promised value. Token features (Concept, not built): depeg notifications and a higher-volume API paid in $CENSUM; the board, the one-click check and `record()` stay free.
+$CENSUM is the CENSUM token on Robinhood Chain. Contract address: `0xCA0c020E9F94643e2EFBb271F93A9a0927E32495` (also on https://censum.xyz/token). Any other address is not ours. It has no promised value. Token features (Concept, not built): depeg notifications and a higher-volume API paid in $CENSUM; the board, the one-click check and `record()` stay free.
 
 ## Deploy your own
 

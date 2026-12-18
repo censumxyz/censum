@@ -3,7 +3,7 @@
 // and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
 /** Contract address of $CENSUM on Robinhood Chain. "TBA" until the token exists: anything that is not 0x + 40 hex reads as not launched. */
-const CA: string = "TBA";
+const CA: string = "0xCA0c020E9F94643e2EFBb271F93A9a0927E32495";
 
 /**
  * True once the domain serves this site. While false, pages carry noindex and a production host is served as is instead of
@@ -119,8 +119,7 @@ export function chartUrl(address: string): string | null {
 }
 
 /**
- * Where $CENSUM launches: TBA in public copy. Internal note: Pons on Robinhood Chain is the likely launchpad, as for the
- * owner's other launches. Before the CA is real, the buy button opens the launchpad home and says "At launch".
+ * $CENSUM launched on Pons, on Robinhood Chain. While CA is not an address, the link opens the launchpad home.
  * CENSUM never needs the token: the board is free and a reading costs only gas.
  */
 export const LAUNCHPAD = {

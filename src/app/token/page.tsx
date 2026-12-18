@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   path: "/token",
   title: `${BRAND.symbol}, the ${BRAND.name} token`,
-  description: `${BRAND.symbol} on Robinhood Chain: its address once launched, what works without it (everything that runs today), and the token features that are a Concept.`,
+  description: `${BRAND.symbol} on Robinhood Chain: its address, what works without it (everything that runs today), and the token features that are a Concept.`,
 });
 
 export default function TokenPage() {
