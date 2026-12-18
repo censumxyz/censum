@@ -62,7 +62,10 @@ if (input.startsWith(code)) {
       return g.pool.toLowerCase() === r.pool && Number(g.kind) === (r.kind === "v3" ? 1 : 2) && g.feed.toLowerCase() === cfg.feeds[r.feed] && Number(g.twapSecs) === r.twapSecs && Number(g.maxFeedAge) === r.maxFeedAge;
     });
   check("genesis routes equal keeper/routes.json (= the site's ROUTES)", same, `${genesis.length} routes, curator ${curator}`);
-  const runtime = (await rpc("eth_call", [{ data: input }, rc ? `0x${(Number(BigInt(rc.blockNumber)) - 1).toString(16)}` : "latest"]).catch(() => null))?.toLowerCase();
+  // First at the block before the deployment. The public RPC keeps only recent state, so for an older deployment the same code is
+  // run on the current state instead: the runtime it returns depends on the arguments, not on the block.
+  const run = (tag) => rpc("eth_call", [{ data: input }, tag]).catch(() => null);
+  const runtime = ((rc && (await run(`0x${(Number(BigInt(rc.blockNumber)) - 1).toString(16)}`))) || (await run("latest")))?.toLowerCase();
   check("deployed runtime equals this repository's creation code run with the same arguments", runtime === deployed, runtime ? `${(runtime.length - 2) / 2} bytes` : "eth_call of the creation code failed");
 }
 check("USDG / V3_FACTORY / V2_FACTORY read back", String(await read("USDG")).toLowerCase() === want.usdg && String(await read("V3_FACTORY")).toLowerCase() === want.v3 && String(await read("V2_FACTORY")).toLowerCase() === want.v2);

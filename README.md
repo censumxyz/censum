@@ -1,16 +1,16 @@
 # CENSUM
 
-Almost every price on Robinhood Chain is quoted in USDG and quietly assumes that one USDG is one dollar. CENSUM checks that assumption where trades actually happen: for each Uniswap pool it reads the pool's own time-weighted price, turns it into dollars with a Chainlink USD feed whose age is checked, and shows how far one USDG is from $1 in that pool, with the pool's depth beside it. Anyone can write that reading on chain with the CensumRecorder contract, which computes the price itself, so a reading cannot carry a number the caller chose.
+Many pools on Robinhood Chain quote in USDG, and it is easy to assume that one USDG is one dollar. CENSUM checks that assumption where trades actually happen: for each registered Uniswap pool it reads the pool's own time-weighted price, turns it into dollars with a Chainlink USD feed whose age is checked, and shows how far one USDG is from $1 in that pool, with the pool's depth beside it. Anyone can write that reading on chain with the CensumRecorder contract, which computes the price itself, so a reading cannot carry a number the caller chose.
 
-Every trade on Robinhood Chain prices in USDG. CENSUM shows what one USDG actually buys in each pool, minute by minute, and anyone can write the reading on chain.
+CENSUM shows what one USDG actually buys in each pool, minute by minute, and anyone can write the reading on chain.
 
 ## Read this before anything else
 
-This repository is the working code behind https://censum.xyz (the domain is not live yet).
+This repository is the working code behind https://censum.xyz.
 
 - **What runs today.** The board (`/board`): five recorded pools with their 15-minute average USDG price, the feed and its age, the USDG each pool holds, a liquidity-weighted figure and minute charts; four Uniswap v4 pools shown for comparison. The one-click check on the home page: your browser reads the pools and feeds and does the recorder's arithmetic itself, no wallet.
 - **Live data.** Everything is read from Robinhood Chain (chain id 4663) through its public RPC: Uniswap v3 `observe()`, Uniswap v2 cumulative prices, the v4 PoolManager's storage, Chainlink feeds, USDG balances, and swap logs for the charts. No price API is used.
-- **The contract.** CensumRecorder is written and tested (unit, hostile, fuzz, invariant and mainnet-fork tests) but **not deployed yet**, so no on-chain reading exists. Until it is deployed the site says so wherever a reading would appear.
+- **The contract.** CensumRecorder is written and tested (unit, hostile, fuzz, invariant and mainnet-fork tests) and **deployed on Robinhood Chain**, with its source verified on the explorer. Anyone can write a reading; where none exists yet, the site says so.
 - **Planned, not built.** At least seven days of readings every 15 minutes from the team's keeper (the script is in `keeper/`), per-pool history pages from those readings, and the token features (Concept): depeg notifications and a higher-volume API paid in $CENSUM.
 - **What nothing here claims.** A reading is about a pool at one block. It is not a statement about the issuer's reserves, a reading near $1 is not a safety guarantee, and $CENSUM has no promised value. Data, not advice.
 
@@ -18,7 +18,7 @@ This repository is the working code behind https://censum.xyz (the domain is not
 
 | Path | What it is |
 |---|---|
-| `src/app/` | Pages (`/`, `/board`, `/pool/[a]`, `/pools`, `/method`, `/evidence`, `/roadmap`, `/token`, a localhost-only `/deploy`) and API routes (`/api/board`, `/api/series`, `/api/readings`, `/api/proof`, `/api/health`, `/api/rpc`). |
+| `src/app/` | Pages (`/`, `/board`, `/pool/[a]`, `/pools`, `/method`, `/evidence`, `/roadmap`, `/token`) and API routes (`/api/board`, `/api/series`, `/api/readings`, `/api/proof`, `/api/health`, `/api/rpc`). |
 | `src/components/` | Interface: the night-globe hero, the one-click check, the board, charts, the record button, the wallet dialog. |
 | `src/config/` | `brand.ts` (name, ticker, token address, links), `chainfacts.ts` (every chain address the site reads, the routes, the v4 pools), `contracts.ts` (deployment and parameters). |
 | `src/lib/` | Price arithmetic shared with the contract (`peg.ts`), server reads (`server/`), the hardened RPC relay, rate limits, and their tests. |
@@ -49,7 +49,7 @@ forge test --match-contract Fork --fork-url https://rpc.mainnet.chain.robinhood.
 
 ### What was checked for this snapshot
 
-14 Dec 2026 (UTC), Node.js 25.8, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 45 pass / 0 fail; `next build` 23 routes; `forge test --no-match-contract Fork` 42 passed (31 recorder unit and hostile tests, 7 math fuzz and known-value tests, 4 invariants); mainnet-fork suite 7 passed. Browser end-to-end run (32 checks passed) on a local fork of Robinhood Chain with an injected wallet: deploy, one-click check, connect and add the chain, record a v3 reading, a refused second reading, the v2 checkpoint flow, menu and disconnect, and layout at 360–1440 px. Not run: a deployment on Robinhood Chain itself.
+14 Dec 2026 (UTC), Node.js 25.8, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 45 pass / 0 fail; `next build` 23 routes; `forge test --no-match-contract Fork` 42 passed (31 recorder unit and hostile tests, 7 math fuzz and known-value tests, 4 invariants); mainnet-fork suite 7 passed. Browser end-to-end run (32 checks passed) on a local fork of Robinhood Chain with an injected wallet: deploy, one-click check, connect and add the chain, record a v3 reading, a refused second reading, the v2 checkpoint flow, menu and disconnect, and layout at 360–1440 px. 18 Dec 2026 (UTC), from a clean copy of this repository after `npm ci`: `npm run typecheck` exit 0; `npm test` 45 pass / 0 fail; `npm run build` exit 0; `forge test --no-match-contract Fork` 42 passed; `verify-deployment` passed every check against the deployed contract on Robinhood Chain.
 
 ## Look at the site
 
@@ -65,7 +65,7 @@ Open http://localhost:7300. Everything works with no configuration: reads go to 
 
 | Contract | Address | Explorer |
 |---|---|---|
-| CensumRecorder | not deployed yet | — |
+| CensumRecorder | `0xf533fd964f694e36128f9efa11f61f922117e851` | [Blockscout](https://robinhoodchain.blockscout.com/address/0xf533fd964f694e36128f9efa11f61f922117e851) |
 
 `record(pool)` is open to anyone and takes only a pool address from the recorder's list. The contract reads the pool's average price (v3 `observe` over 15 minutes, or the v2 cumulative price since its stored checkpoint) and the quote token's Chainlink USD feed, refuses a feed that is non-positive, dated in the future or older than the route allows, and emits a `Reading` with the price, the feed answer and time, and the USDG the pool holds. One reading per pool every 10 minutes unless the price moved at least 0.25%. If any call to the pool or the feed fails, including for lack of gas, the whole transaction reverts and nothing is written. A curator can only queue route changes (a canonical Uniswap pool that holds USDG, or a new feed or window) behind a 48-hour public timelock that anyone then executes; the curator cannot write or delete readings, remove a pool or pause, and can hand the role over or give it up. No fee, no upgrade path, no funds held.
 

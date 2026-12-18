@@ -1,5 +1,4 @@
 import { PageHero } from "@/components/site/PageHero";
-import { recorderLive } from "@/config/contracts";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ path: "/roadmap", title: "Roadmap | CENSUM", description: "What runs on CENSUM now and what is planned, labelled as such." });
@@ -8,12 +7,12 @@ const NOW = [
   "The board: every recorded pool's USDG price from the pool's own average and a Chainlink USD feed, the USDG each pool holds, and a liquidity-weighted figure.",
   "Minute charts from each pool's swaps, with same-transaction round trips left out and counted.",
   "The one-click browser check: your browser reads the pools and feeds and does the recorder's arithmetic.",
-  "CensumRecorder: written and tested (unit, hostile, fuzz, invariant and mainnet-fork tests).",
+  "CensumRecorder: tested (unit, hostile, fuzz, invariant and mainnet-fork tests), deployed on Robinhood Chain and verified on the explorer.",
   "A keeper script that records every route every 15 minutes, for the team to run on its own server.",
 ];
 
 const PLANNED = [
-  "Deploy CensumRecorder on Robinhood Chain and run the keeper for at least seven days of readings every 15 minutes.",
+  "Run the keeper for at least seven days of readings every 15 minutes.",
   "A reading from a wallet outside the team, shown on /evidence.",
   "A history page per pool built from on-chain readings (daily and weekly views).",
   "More routes through the 48-hour timelock as new USDG pools with a USD feed grow.",
@@ -46,7 +45,6 @@ export default function RoadmapPage() {
                 </li>
               ))}
             </ul>
-            {recorderLive() ? <p className="mt-4 text-[14px] text-black/60">The recorder is deployed; the first planned item is in progress.</p> : null}
           </div>
         </div>
       </section>

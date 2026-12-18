@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { explorerAddress, explorerTx, CHAIN } from "@/config/brand";
 import { FEEDS, ROUTES, USDG, V2_FACTORY, V3_FACTORY, V4_POOL_MANAGER } from "@/config/chainfacts";
-import { CONTRACTS, DEPLOYED, recorderLive } from "@/config/contracts";
+import { CONTRACTS, DEPLOYED, recorderLive, TEAM_WALLETS } from "@/config/contracts";
 import bytecode from "@/lib/contracts/bytecode.json";
 import { PageHero } from "@/components/site/PageHero";
 import { getReadings } from "@/lib/server/readings";
@@ -31,7 +31,7 @@ export default async function EvidencePage() {
   } catch {
     readings = null;
   }
-  const outside = readings?.list.filter((r) => !txs.some((t) => t.hash.toLowerCase() === r.tx.toLowerCase())) ?? [];
+  const outside = readings?.list.filter((r) => !TEAM_WALLETS.includes(r.recorder) && !txs.some((t) => t.hash.toLowerCase() === r.tx.toLowerCase())) ?? [];
   const facts: [string, string][] = [
     ["USDG", USDG],
     ["Uniswap v3 factory", V3_FACTORY],

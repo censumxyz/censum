@@ -2,7 +2,7 @@ import { isAddress } from "@/config/brand";
 import { FEEDS, ROUTES, USDG, V2_FACTORY, V3_FACTORY } from "@/config/chainfacts";
 
 /*
- * CensumRecorder on Robinhood Chain. Not deployed yet (14 Dec 2026): the address, deploy block and deploy transaction live
+ * CensumRecorder on Robinhood Chain. Deployed 18 Dec 2026: the address, deploy block and deploy transaction live
  * here (one place) and every page, /api/proof and llms.txt read them. Until the address is set, pages say "not deployed yet",
  * the record button stays disabled, and the one-click check still computes every pool's price in the browser from observe()
  * and the feeds, with nothing to compare against.
@@ -15,9 +15,9 @@ import { FEEDS, ROUTES, USDG, V2_FACTORY, V3_FACTORY } from "@/config/chainfacts
  *   genesis    the five ROUTES in src/config/chainfacts.ts
  */
 export const DEPLOYED = {
-  recorder: "" as string,
-  deployBlock: 0,
-  deployTx: "" as string,
+  recorder: "0xf533fd964f694e36128f9efa11f61f922117e851" as string,
+  deployBlock: 141065875,
+  deployTx: "0xbdf60e39c2e32604496783ce8ce5faf1c03ed74cee24af6e6199d7a6e7ae94c7" as string,
 };
 
 export const PARAMS = {
@@ -59,7 +59,15 @@ export const POWERS: string[] = [
 ];
 
 /**
+ * The team's own wallets (lowercase). Their readings are never counted as readings from outside wallets. The keeper's address
+ * must be added here before the keeper runs.
+ */
+export const TEAM_WALLETS: readonly string[] = ["0x88803e164e46de1727bc7b76f954c31d48561141"];
+
+/**
  * Team transactions shown on /evidence once they exist: hash + what it proves. Gas is read from each receipt at request time,
  * never typed here.
  */
-export const EVIDENCE_TXS: { hash: string; what: string }[] = [];
+export const EVIDENCE_TXS: { hash: string; what: string }[] = [
+  { hash: "0xbdf60e39c2e32604496783ce8ce5faf1c03ed74cee24af6e6199d7a6e7ae94c7", what: "Deployed CensumRecorder with five pools; the deploying wallet is the curator." },
+];

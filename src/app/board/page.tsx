@@ -22,7 +22,7 @@ export default async function BoardPage() {
   }
   return (
     <>
-      <PageHero eyebrow="Board" title="USDG, priced in every pool" lead={`Each price is the pool's own time-weighted price times a Chainlink USD feed. Pools more than ${BAND_PCT}% from $1 are marked. Numbers refresh every 30 seconds.`}>
+      <PageHero eyebrow="Board" title="USDG, pool by pool" lead={`Each price is the pool's own time-weighted price times a Chainlink USD feed. Pools more than ${BAND_PCT}% from $1 are marked. Numbers refresh every 30 seconds.`}>
         <div className="mt-10">
           <PegNowButton />
         </div>

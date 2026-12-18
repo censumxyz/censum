@@ -1,15 +1,14 @@
 /*
- * The CENSUM mark: a coin seen edge-on, read by a horizontal line at the one-dollar level. Drawn in currentColor so it works
- * on black and on white. Owner assets can replace it (scripts/apply-owner-assets.mjs writes public/brand/*.webp; the mark in
- * the header stays vector).
+ * The CENSUM mark: the owner's artwork (public/brand/censum-mark.webp, written by scripts/make-assets.mjs --from) used as a CSS
+ * mask, so it follows currentColor and reads on dark and on light surfaces.
  */
+const MASK = "url(/brand/censum-mark.webp) center / contain no-repeat";
 export function Mark({ size = 32, className = "" }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <circle cx="16" cy="16" r="13.5" stroke="currentColor" strokeWidth="2.2" />
-      <circle cx="16" cy="16" r="7.2" stroke="currentColor" strokeWidth="1.6" opacity="0.55" />
-      <path d="M1.5 16h29" stroke="currentColor" strokeWidth="2.2" />
-      <circle cx="16" cy="16" r="2.6" fill="currentColor" />
-    </svg>
+    <span
+      aria-hidden="true"
+      className={`block shrink-0 ${className}`}
+      style={{ width: size, height: size, backgroundColor: "currentColor", mask: MASK, WebkitMask: MASK }}
+    />
   );
 }

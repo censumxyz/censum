@@ -13,8 +13,11 @@ import { CaPill } from "@/components/site/CaPill";
 import { getBoard, type Board } from "@/lib/server/board";
 import { getReadings, type ReadingEvent } from "@/lib/server/readings";
 import { age, short, usd8, utc } from "@/lib/format";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMeta } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+// The home page names its versioned share card; without this the bare opengraph-image file convention wins.
+export const metadata = pageMeta({ path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION });
 
 const usdg = (raw: string | null) => (raw === null ? "—" : `${Math.round(Number(BigInt(raw) / 10n ** 6n)).toLocaleString("en-US")} USDG`);
 

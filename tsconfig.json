@@ -41,7 +41,9 @@
     ".next-e2e/types/**/*.ts",
     ".next-e2e/dev/types/**/*.ts",
     ".next-assets/types/**/*.ts",
-    ".next-assets/dev/types/**/*.ts"
+    ".next-assets/dev/types/**/*.ts",
+    ".next-ogtest/types/**/*.ts",
+    ".next-ogtest/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
